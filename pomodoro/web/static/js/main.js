@@ -114,8 +114,12 @@ export async function startBrowserApp(root) {
   const progress = createProgress({ api, render: ui.renderStats, storage });
   void progress.refresh();
   void progress.flush();
-  window.addEventListener('online', progress.flush);
-  window.setInterval(progress.flush, 30000);
+  const syncProgress = () => {
+    void progress.flush();
+    void progress.refresh();
+  };
+  window.addEventListener('online', syncProgress);
+  window.setInterval(syncProgress, 30000);
   const settings = await loadTimerSettings(api, ui.reportTimerMessage);
   const effects = createEffects();
   const soundEnabled = readSoundPreference(storage, ui.reportPreferencesMessage);
