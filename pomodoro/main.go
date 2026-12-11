@@ -62,6 +62,7 @@ func run(ctx context.Context, _ []string, getenv func(string) string, out io.Wri
 	srv := &http.Server{
 		Handler:           httpapi.NewHandler(web.Static(), stats, cfg.Timer),
 		ReadHeaderTimeout: 5 * time.Second,
+		ReadTimeout:       10 * time.Second,
 	}
 
 	serveErr := make(chan error, 1)
