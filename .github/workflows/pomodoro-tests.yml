@@ -1,0 +1,39 @@
+name: ポモドーロテスト
+
+on:
+  push:
+    paths:
+      - "pomodoro/**"
+      - ".github/workflows/pomodoro-tests.yml"
+  pull_request:
+    paths:
+      - "pomodoro/**"
+      - ".github/workflows/pomodoro-tests.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: リポジトリをチェックアウト
+        uses: actions/checkout@v4
+
+      - name: Go をセットアップ
+        uses: actions/setup-go@v5
+        with:
+          go-version-file: pomodoro/go.mod
+
+      - name: Node.js をセットアップ
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: バックエンドテスト
+        run: go test -race ./...
+        working-directory: pomodoro
+
+      - name: フロントエンドテスト
+        run: npm test
+        working-directory: pomodoro/web
